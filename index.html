@@ -6,7 +6,7 @@
 <title>Tron Labs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.0/dist/embed.global.js" defer data-auto-init></script>
+<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.0/dist/embed.global.js" defer></script>
 <style>
 /* VOICE everyday shop: clear, quick, trustworthy
    IDEA a survey map: each product is a plot on contour paper, a legend tells the types apart
@@ -214,16 +214,19 @@ const inf='<svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path pathLen
 const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--sea)"/><path d="M5.8 10.4l2.8 2.8 5.6-5.8" stroke="var(--ink)" stroke-width="2" fill="none"/></svg>';
 const theme=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'};
 const btn=p=>{const u=linkFor(L,p.id);return u?`<a class="buybtn" href="${esc(u)}" data-polar-checkout data-polar-checkout-theme="${theme()}">Buy – ${som(p.price)}</a>`:`<span class="buybtn missing" title="Polar checkout link not set yet">Buy – ${som(p.price)}<small>Link not set</small></span>`};
-// Polar's init() binds each [data-polar-checkout] element and is safe to repeat, so run it after every render
-const initPolar=()=>{try{window.Polar?.EmbedCheckout?.init()}catch(e){}};
+// Open Polar's overlay ourselves (works for buttons rendered later). If it has not loaded in 8 s, e.g. because
+// this domain is missing from Polar → Settings → Embedding, go to the full Polar checkout page instead.
+// shortcut: a buyer who closes the overlay while it is still loading is sent to the checkout page; fine for now.
+const buy=(a,e)=>{const E=window.Polar?.EmbedCheckout;if(!E)return;e.preventDefault();const url=a.href;
+  const t=setTimeout(()=>{location.href=url},8000);
+  E.create(url,{theme:a.dataset.polarCheckoutTheme||'light'}).then(()=>clearTimeout(t),()=>{clearTimeout(t);location.href=url})};
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const support=()=>mail?`Support: <a href="mailto:${esc(mail)}">${esc(mail)}</a>`:'';
 const trust=()=>[[icon('M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4'),'Secure payment via Polar'],[icon('M12 3v12m-5-5 5 5 5-5M5 21h14'),'Instant download after purchase'],...(mail?[[icon('M3 6h18v12H3zM3 6l9 7 9-7'),support()]]:[])].map(([i,t])=>`<li>${i}${t}</li>`).join('');
 
 const dlg=document.getElementById('pd'),calm=matchMedia('(prefers-reduced-motion: reduce)');
 const drawDetail=p=>{const t=types[p.type];
-  dlg.innerHTML=`<button class="x pclose" type="button" data-close aria-label="Close">✕</button><div class="pd"><div class="cov"><span class="life">${inf}Buy once, use forever</span>${cover(p,products.indexOf(p),'0 -40 300 250')}</div><div class="info"><div class="kind" style="color:${t.c}"><span class="dot" style="background:${t.c}"></span>${t.name}</div><h2 id="pdt">${esc(p.title)}</h2><p>${esc(p.long)}</p><h3>What's inside</h3><ul>${p.inside.map((x,i)=>`<li style="--i:${i}">${tick}<span>${esc(x)}</span></li>`).join('')}</ul><dl class="facts"><dt>Format</dt><dd>${esc(p.meta)}</dd><dt>Best for</dt><dd>${esc(p.for)}</dd><dt>Licence</dt><dd>One payment, unlimited use, no subscription</dd><dt>Delivery</dt><dd>Instant download after purchase</dd></dl><div class="buy"><div class="price">${p.old?`<span class="old"><s>${som(p.old)}</s><span class="save">Save ${saving(p)}%</span></span>`:''}${som(p.price)}</div>${btn(p)}</div><ul class="trust">${trust()}</ul></div></div>`;
-  initPolar()};
+  dlg.innerHTML=`<button class="x pclose" type="button" data-close aria-label="Close">✕</button><div class="pd"><div class="cov"><span class="life">${inf}Buy once, use forever</span>${cover(p,products.indexOf(p),'0 -40 300 250')}</div><div class="info"><div class="kind" style="color:${t.c}"><span class="dot" style="background:${t.c}"></span>${t.name}</div><h2 id="pdt">${esc(p.title)}</h2><p>${esc(p.long)}</p><h3>What's inside</h3><ul>${p.inside.map((x,i)=>`<li style="--i:${i}">${tick}<span>${esc(x)}</span></li>`).join('')}</ul><dl class="facts"><dt>Format</dt><dd>${esc(p.meta)}</dd><dt>Best for</dt><dd>${esc(p.for)}</dd><dt>Licence</dt><dd>One payment, unlimited use, no subscription</dd><dt>Delivery</dt><dd>Instant download after purchase</dd></dl><div class="buy"><div class="price">${p.old?`<span class="old"><s>${som(p.old)}</s><span class="save">Save ${saving(p)}%</span></span>`:''}${som(p.price)}</div>${btn(p)}</div><ul class="trust">${trust()}</ul></div></div>`};
 const openDetail=(id,from)=>{drawDetail(byId(id));dlg.classList.remove('out');dlg.showModal();dlg.scrollTop=0;
   const a=from.getBoundingClientRect();dlg.style.transformOrigin=`${a.left+a.width/2-dlg.offsetLeft}px ${a.top+a.height/2-dlg.offsetTop}px`};
 const closeDetail=()=>{if(!dlg.open||dlg.classList.contains('out'))return;dlg.classList.add('out');setTimeout(()=>{dlg.close();dlg.classList.remove('out')},calm.matches?0:190)};
@@ -231,8 +234,7 @@ const closeDetail=()=>{if(!dlg.open||dlg.classList.contains('out'))return;dlg.cl
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),q=document.getElementById('q');
 const drawTabs=()=>{tabs.innerHTML=[['all','All',null],...Object.entries(types).map(([k,t])=>[k,t.name,t.c])].map(([k,n,c])=>`<button type="button" data-t="${k}" aria-pressed="${k===type}">${c?`<span class="dot" style="background:${c}"></span>`:''}${n} <span class="meta">${k==='all'?products.length:products.filter(p=>p.type===k).length}</span></button>`).join('')};
 const drawGrid=()=>{const list=filter(products,type,q.value);
-  grid.innerHTML=list.length?list.map((p,n)=>`<article class="card" data-id="${p.id}" style="--i:${n}"><span class="life">${inf}Lifetime access</span>${cover(p,products.indexOf(p))}<div class="body"><div class="kind" style="color:${types[p.type].c}"><span class="dot" style="background:${types[p.type].c}"></span>${types[p.type].name}</div><h3><button type="button" class="open">${esc(p.title)}</button></h3><p>${esc(p.desc)}</p><div class="meta">${esc(p.meta)}</div><div class="buy"><div class="price">${p.old?`<span class="old"><s>${som(p.old)}</s></span>`:''}${som(p.price)}</div>${btn(p)}</div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">No products match "${esc(q.value)}".</div>`;
-  initPolar()};
+  grid.innerHTML=list.length?list.map((p,n)=>`<article class="card" data-id="${p.id}" style="--i:${n}"><span class="life">${inf}Lifetime access</span>${cover(p,products.indexOf(p))}<div class="body"><div class="kind" style="color:${types[p.type].c}"><span class="dot" style="background:${types[p.type].c}"></span>${types[p.type].name}</div><h3><button type="button" class="open">${esc(p.title)}</button></h3><p>${esc(p.desc)}</p><div class="meta">${esc(p.meta)}</div><div class="buy"><div class="price">${p.old?`<span class="old"><s>${som(p.old)}</s></span>`:''}${som(p.price)}</div>${btn(p)}</div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">No products match "${esc(q.value)}".</div>`};
 
 document.getElementById('trust').innerHTML=trust();
 document.getElementById('fsupport').innerHTML=support();
@@ -242,8 +244,7 @@ grid.addEventListener('click',e=>{if(e.target.closest('.buybtn'))return;const c=
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 // the product window sits in the browser's top layer, so close it at once or Polar's overlay would open behind it
 dlg.addEventListener('click',e=>{if(e.target.closest('a.buybtn'))return dlg.close();if(e.target===dlg||e.target.closest('[data-close]'))closeDetail()});
-// the deferred embed script runs after this inline one, so wire the first render once it has loaded
-window.addEventListener('load',initPolar);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-polar-checkout]');if(a&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)buy(a,e)});
 const todo=products.filter(p=>!linkFor(L,p.id)).map(p=>p.title);
 if(todo.length)console.warn('Polar checkout link not set for: '+todo.join(', ')+'. Edit polar-links.js.');
 if(!mail)console.warn('Support email not set. Edit SUPPORT_EMAIL in polar-links.js.');
