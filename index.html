@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tron Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.6.0/dist/embed.global.js" defer data-auto-init></script>
+<style>
+/* VOICE everyday shop: clear, quick, trustworthy
+   IDEA a survey map: each product is a plot on contour paper, a legend tells the types apart
+   PICTURE the catalogue itself, every card topped by a drawn cover (SKILL.md window, PDF pages, prompt bubble) on contour lines
+   COLOUR land #fbfbf2 ground, sea #bfe3ee header band, ink #13242e, contour brown #a8551b, route magenta #d6127e accent
+   TYPE Overpass 800 + Overpass
+   LAYOUT header band with search; tabs and trust strip; 3-col grid at laptop, 2 at 720, 1 on phone; Buy opens Polar checkout on top */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--sea:light-dark(#bfe3ee,#123341);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9d6c6,#24404d);--brown:light-dark(#a8551b,#d98c4f);--mag:light-dark(#d6127e,#ff4fa8);--soft:light-dark(#5a6a72,#9fb2ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sea);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.search{flex:1 1 260px;max-width:420px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;font-weight:600}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.buybtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;position:relative;z-index:1;transition:background .2s ease}
+a.buybtn:hover{background:var(--mag);color:#fff}
+.missing{flex-direction:column;line-height:1.15;background:transparent;color:var(--soft);border:1px dashed var(--line);cursor:not-allowed}
+.missing small{font-size:13px;font-weight:600}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 20px;font-size:14px;color:var(--soft)}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.trust a{color:inherit}
+.info .trust{margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:24px 0 8px;text-wrap:balance;max-width:20ch}
+.lead{margin:0;max-width:60ch;color:var(--soft)}
+.hooks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.hooks li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 10px;font-weight:600;font-size:15px;animation:rise .5s ease backwards;animation-delay:calc(var(--i)*90ms)}
+.inf{width:22px;height:22px;flex:none;fill:none;stroke:var(--mag);stroke-width:2.2;stroke-dasharray:1;animation:draw 2.4s ease-in-out infinite alternate}
+.life{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 10px 3px 7px;font-size:13px;font-weight:600;z-index:1}
+.life .inf{width:18px;height:18px;stroke:#ff4fa8;animation:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tabs button{border-color:var(--line);display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;animation:rise .5s ease backwards;animation-delay:calc(var(--i,0)*60ms)}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgb(19 36 46/.14)}
+.art{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.card:hover .art{transform:translateY(-5px) rotate(-1.5deg)}
+.open{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;text-align:left;cursor:pointer;font-weight:inherit;line-height:inherit;border-radius:4px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+dialog{border:0;padding:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(880px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto}
+dialog[open]{animation:zoom .4s cubic-bezier(.2,.9,.3,1.12)}
+dialog.out{animation:zoomout .19s ease-in forwards}
+dialog::backdrop{background:rgb(13 28 36/.55);animation:fade .3s ease}
+dialog.out::backdrop{animation:fade .19s ease reverse forwards}
+@keyframes zoom{from{opacity:0;transform:scale(.35)}}
+@keyframes zoomout{to{opacity:0;transform:scale(.35)}}
+@keyframes fade{from{opacity:0}}
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.cov svg{display:block;width:100%;height:100%;min-height:300px}
+.cov .art{animation:bob 4s ease-in-out infinite}
+.cov ellipse{stroke-dasharray:1;animation:draw 1.6s ease-out backwards}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+.info{padding:24px 24px 28px;display:flex;flex-direction:column;gap:12px}
+.info h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;padding-right:40px}
+.info h3{margin:4px 0 0;font-size:17px}
+.info p{margin:0}
+.info ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.info li{display:flex;gap:10px;animation:rise .4s ease backwards;animation-delay:calc(220ms + var(--i)*70ms)}
+.info li svg{flex:none;width:20px;height:20px;margin-top:2px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-size:15px;margin:0;padding-top:8px;border-top:1px solid var(--line)}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0}
+.save{background:var(--mag);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.cov{position:relative}
+.pclose{position:absolute;top:12px;right:12px;background:var(--card);z-index:1}
+.card svg{display:block;width:100%;aspect-ratio:300/170;height:auto}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.meta{font-size:14px;color:var(--soft)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:20px;white-space:nowrap}
+.old{font-size:14px;color:var(--soft);white-space:nowrap;display:block;font-weight:400}
+.old s{text-decoration:line-through}
+.empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line)}
+.how h2{grid-column:1/-1;margin:0;font-size:26px;letter-spacing:-.02em}
+.how h3{margin:0 0 4px;font-size:18px}
+.how p{margin:0;color:var(--soft)}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:inherit}
+.note{font-size:13px;opacity:.75}
+.x{min-height:44px;min-width:44px;padding:0;border-color:var(--line)}
+.open:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pd{grid-template-columns:minmax(0,1fr)}.cov svg{min-height:0;height:auto;aspect-ratio:300/190}}
+@media(max-width:600px){.grid,.how{grid-template-columns:minmax(0,1fr)}.brand{font-size:20px}.info .buy{flex-wrap:wrap}.info .buybtn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="8" fill="#13242e"/><path d="M9 22c4-9 12-9 16 0" stroke="#bfe3ee" stroke-width="2.5" fill="none"/><path d="M12 22c3-5 7-5 10 0" stroke="#d6127e" stroke-width="2.5" fill="none"/></svg>Tron Labs</div>
+      <div class="search"><input id="q" type="search" placeholder="Search: Shorts, Midjourney, SEO…" aria-label="Search products"></div>
+    </div>
+    <h1>Make AI do real work for you</h1>
+    <p class="lead">A YouTube Shorts starter kit, Claude skills, step-by-step PDF guides and tested prompt packs. Pay once, keep them for good, and download right after purchase.</p>
+    <ul class="hooks"><li style="--i:0"><svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4z"/></svg>Buy once, use forever</li><li style="--i:1"><svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4z"/></svg>No subscription</li><li style="--i:2"><svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4z"/></svg>Unlimited use, every project</li></ul>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by type"></div>
+    <ul class="trust" id="trust"></ul>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap how">
+    <h2>How buying works</h2>
+    <div><h3>Choose your products</h3><p>Add as many items as you like. Everything is digital, so there is no shipping to wait for.</p></div>
+    <div><h3>Pay securely via Polar</h3><p>Checkout opens right on this page. Polar handles the payment and tax; this site never sees your card details.</p></div>
+    <div><h3>Download instantly</h3><p>Your files arrive by email and in your Polar account right after purchase. One payment, no subscription, yours to keep.</p></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>Tron Labs</b><br><span id="fsupport"></span></div>
+    <div class="note">Product descriptions are sample content. Payments are processed by Polar (polar.sh), our Merchant of Record.</div>
+  </div>
+</footer>
+
+<dialog id="pd" aria-labelledby="pdt"></dialog>
+
+<script src="polar-links.js"></script>
+<script>
+{
+/*logic*/
+const products=[
+  {id:'yt-kit',type:'kit',title:'Faceless YouTube Shorts kit',desc:'Everything to launch a Shorts channel: hooks, scripts, edit templates and a 30-day upload plan.',meta:'ZIP: templates + PDF + prompts',price:9.99,
+   long:'Start posting Shorts this week. The kit gives you hook and script templates, ready-made vertical edit templates and a 30-day plan for topics and uploads, so you never start from a blank screen.',
+   inside:['60 hook and script templates','CapCut edit templates for vertical video','30-day topic and upload plan','Title and caption formulas'],for:'New creators starting a Shorts channel, with or without showing their face'},
+  {id:'sk-tg',type:'skill',title:'Telegram bot builder skill',desc:'A Claude Code skill that plans the bot structure, commands and deploy steps for you.',meta:'SKILL.md + 4 templates',price:19,old:29,
+   long:'Describe your bot in plain words and the skill turns it into a working Telegram bot project: folder structure, command handlers, inline keyboards, a database stub and a step-by-step deploy guide.',
+   inside:['SKILL.md ready to drop into Claude Code','4 bot templates: shop, booking, quiz, support','Deploy checklist for Railway and a VPS','Example conversation showing the skill at work'],for:'Freelancers and small businesses selling through Telegram'},
+  {id:'sk-ig',type:'skill',title:'Instagram content planner skill',desc:'A month of posts and Reels, with captions and hashtags.',meta:'SKILL.md + spreadsheet',price:15,
+   long:'Give it your niche and audience and it produces a 30-day plan: post themes, Reels hooks, captions in your tone of voice and hashtag sets sized for reach.',
+   inside:['SKILL.md for Claude Code or Claude.ai','30-day content calendar spreadsheet','Caption formulas for 6 post types','Hashtag research method'],for:'Creators, SMM managers and small brands'},
+  {id:'sk-seo',type:'skill',title:'SEO article writer skill',desc:'From keyword to finished article: outline, headings and meta description.',meta:'SKILL.md + examples',price:17,
+   long:'Start from one keyword. The skill works out search intent, builds an outline, writes the article with headings and FAQs, and finishes with a meta title and description within length limits.',
+   inside:['SKILL.md with the full writing workflow','3 example articles, before and after','On-page SEO checklist','Meta title and description templates'],for:'Bloggers, content agencies and site owners'},
+  {id:'pdf-money',type:'pdf',title:'Earn with ChatGPT: a 30-day plan',desc:'Daily tasks, freelance ideas and ready-made templates.',meta:'PDF, 48 pages',price:9,old:15,
+   long:'A day-by-day plan for turning ChatGPT into a side income: pick a service, build samples, find first clients on Upwork and Fiverr, and price your work.',
+   inside:['30 daily tasks with time estimates','12 service ideas with typical price ranges','Proposal and cold message templates','Portfolio checklist'],for:'Beginners looking for a first online income'},
+  {id:'pdf-mj',type:'pdf',title:'The Midjourney handbook',desc:'Parameters and styles explained, with 200 annotated example images.',meta:'PDF, 120 pages',price:12,
+   long:'Every Midjourney parameter explained with side-by-side images, plus style references for photography, illustration, 3D and product shots.',
+   inside:['120 pages in full colour','200 annotated example images','Parameter cheat sheet: --ar, --s, --c, --sref and more','Style library by genre'],for:'Designers, marketers and AI artists'},
+  {id:'pdf-biz',type:'pdf',title:'Automate your business with AI',desc:'Hand sales follow-ups, customer replies and reports over to AI.',meta:'PDF, 64 pages',price:8,
+   long:'Practical playbooks for handing routine work to AI: customer replies, lead follow-ups, weekly reports and meeting summaries, using tools that cost little or nothing.',
+   inside:['9 automation playbooks','Tool comparison table','Copy-paste prompts for each playbook','Worksheet to estimate hours saved'],for:'Small business owners and managers'},
+  {id:'pr-mkt',type:'prompt',title:'500+ marketing prompts',desc:'For ad copy, announcements, sales messages and customer research.',meta:'Notion + PDF',price:10,
+   long:'Over 500 prompts sorted by task, each with slots for your product, audience and tone, so the first answer is already usable copy.',
+   inside:['500+ prompts in 14 categories','Notion database with search and tags','PDF copy for offline use','Sample output for each category'],for:'Marketers, founders and copywriters'},
+  {id:'pr-img',type:'prompt',title:'Image generation prompt pack',desc:'300 tested prompts for Midjourney, Flux and DALL·E.',meta:'Notion + PDF',price:12,old:19,
+   long:'300 prompts tested on Midjourney, Flux and DALL·E, grouped by style, each with the settings used and a preview of the result.',
+   inside:['300 prompts with preview images','Settings for each model','Lighting and camera vocabulary list','Negative prompt guide'],for:'Designers, content creators and online sellers'},
+  {id:'pr-video',type:'prompt',title:'Reels and Shorts script prompts',desc:'150 prompts for hooks, scripts and captions.',meta:'Notion',price:7,
+   long:'Prompts for every part of a short video: the first-second hook, the script, on-screen text and captions, tuned for Reels, Shorts and TikTok.',
+   inside:['150 prompts in 5 stages','Hook formulas for the first second','Script structures for 15, 30 and 60 seconds','Caption and call-to-action prompts'],for:'Creators and brands posting short videos'}
+];
+const types={kit:{name:'Starter kit',c:'#d9481c'},skill:{name:'AI skill',c:'#2a7f9e'},pdf:{name:'PDF guide',c:'#a8551b'},prompt:{name:'Prompt',c:'#d6127e'}};
+const som=n=>'$'+n;
+const byId=id=>products.find(p=>p.id===id);
+const saving=p=>p.old?Math.round((1-p.price/p.old)*100):0;
+const filter=(list,type,q)=>{q=q.trim().toLowerCase();return list.filter(p=>(type==='all'||p.type===type)&&(!q||(p.title+' '+p.desc+' '+p.meta+' '+p.long+' '+p.inside.join(' ')).toLowerCase().includes(q)))};
+const linkFor=(links,id)=>{const u=(links&&links[id])||'';return /^https:\/\/\S+$/.test(u)?u:''};
+const validMail=m=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m||'');
+/*end*/
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=window.POLAR_LINKS||{},mail=validMail(window.SUPPORT_EMAIL)?window.SUPPORT_EMAIL:'';
+let type='all';
+
+const contour=seed=>{let s=seed,r=()=>(s=s*16807%2147483647)/2147483647,o='';
+  const cx=60+r()*180,cy=40+r()*90;
+  for(let i=1;i<9;i++){const rx=i*26+r()*8,ry=i*15+r()*6;o+=`<ellipse pathLength="1" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${r()*30-15} ${cx} ${cy})"/>`}
+  return `<g fill="none" stroke="var(--brown)" stroke-opacity=".28" stroke-width="1.2">${o}</g>`};
+const art={
+  kit:c=>`<rect x="122" y="22" width="64" height="124" rx="12" fill="#13242e" opacity=".18" transform="translate(6 7)"/><rect x="122" y="22" width="64" height="124" rx="12" fill="#13242e"/><rect x="127" y="30" width="54" height="108" rx="7" fill="${c}"/><circle cx="154" cy="78" r="15" fill="#fff"/><path d="M149 70l13 8-13 8z" fill="${c}"/><rect x="133" y="122" width="42" height="4" rx="2" fill="#fff" opacity=".4"/><rect x="133" y="122" width="24" height="4" rx="2" fill="#fff"/><rect x="192" y="48" width="42" height="26" rx="6" fill="#fff" stroke="#13242e" stroke-width="1.5"/><text x="213" y="65" text-anchor="middle" font-size="10" font-weight="800" fill="#13242e" font-family="Overpass,sans-serif">60 s</text>`,
+  skill:c=>`<rect x="88" y="44" width="134" height="96" rx="10" fill="#13242e" opacity=".18" transform="translate(6 7)"/><rect x="88" y="40" width="134" height="96" rx="10" fill="#13242e"/><rect x="88" y="40" width="134" height="22" rx="10" fill="${c}"/><rect x="88" y="52" width="134" height="10" fill="${c}"/><circle cx="102" cy="51" r="3.5" fill="#fff" opacity=".8"/><circle cx="114" cy="51" r="3.5" fill="#fff" opacity=".5"/><text x="150" y="55" fill="#fff" font-size="10" font-weight="800" font-family="Overpass,sans-serif">SKILL.md</text><text x="100" y="84" fill="#bfe3ee" font-size="11" font-family="ui-monospace,monospace">---</text><text x="100" y="100" fill="#fff" font-size="11" font-family="ui-monospace,monospace">name: ai-skill</text><rect x="100" y="110" width="80" height="5" rx="2" fill="#fff" opacity=".35"/><rect x="100" y="120" width="56" height="5" rx="2" fill="${c}"/>`,
+  pdf:c=>`<rect x="122" y="36" width="88" height="112" rx="4" fill="#fff" stroke="#13242e" stroke-opacity=".25" transform="rotate(8 166 92)"/><path d="M104 30h64l22 22v92a4 4 0 0 1-4 4h-82a4 4 0 0 1-4-4V34a4 4 0 0 1 4-4z" fill="#13242e" opacity=".18" transform="translate(6 7)"/><path d="M104 30h64l22 22v92a4 4 0 0 1-4 4h-82a4 4 0 0 1-4-4V34a4 4 0 0 1 4-4z" fill="#fff" stroke="#13242e" stroke-width="1.5"/><path d="M168 30v18a4 4 0 0 0 4 4h18" fill="#e9e5d6" stroke="#13242e" stroke-width="1.5"/><rect x="112" y="62" width="44" height="18" rx="4" fill="${c}"/><text x="134" y="75" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Overpass,sans-serif">PDF</text>${[92,102,112,122,132].map((y,i)=>`<rect x="112" y="${y}" width="${i%2?52:66}" height="4" rx="2" fill="#13242e" opacity=".3"/>`).join('')}`,
+  prompt:c=>`<path d="M84 46a12 12 0 0 1 12-12h118a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12h-78l-26 22v-22h-14a12 12 0 0 1-12-12z" fill="#13242e" opacity=".18" transform="translate(6 7)"/><path d="M84 46a12 12 0 0 1 12-12h118a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12h-78l-26 22v-22h-14a12 12 0 0 1-12-12z" fill="${c}"/><text x="100" y="66" fill="#fff" font-size="16" font-weight="800" font-family="ui-monospace,monospace">&gt;_</text><rect x="126" y="56" width="84" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="100" y="78" width="110" height="6" rx="3" fill="#fff" opacity=".55"/><rect x="100" y="92" width="74" height="6" rx="3" fill="#fff" opacity=".55"/>`
+};
+const cover=(p,i,vb='0 0 300 170')=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-100" y="-100" width="500" height="400" fill="color-mix(in srgb,${types[p.type].c} 10%,var(--card))"/>${contour(i*977+13)}<g class="art">${art[p.type](types[p.type].c)}</g></svg>`;
+
+const inf='<svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4z"/></svg>';
+const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--sea)"/><path d="M5.8 10.4l2.8 2.8 5.6-5.8" stroke="var(--ink)" stroke-width="2" fill="none"/></svg>';
+const theme=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'};
+const btn=p=>{const u=linkFor(L,p.id);return u?`<a class="buybtn" href="${esc(u)}" data-polar-checkout data-polar-checkout-theme="${theme()}">Buy – ${som(p.price)}</a>`:`<span class="buybtn missing" title="Polar checkout link not set yet">Buy – ${som(p.price)}<small>Link not set</small></span>`};
+// Polar's init() binds each [data-polar-checkout] element and is safe to repeat, so run it after every render
+const initPolar=()=>{try{window.Polar?.EmbedCheckout?.init()}catch(e){}};
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const support=()=>mail?`Support: <a href="mailto:${esc(mail)}">${esc(mail)}</a>`:'';
+const trust=()=>[[icon('M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4'),'Secure payment via Polar'],[icon('M12 3v12m-5-5 5 5 5-5M5 21h14'),'Instant download after purchase'],...(mail?[[icon('M3 6h18v12H3zM3 6l9 7 9-7'),support()]]:[])].map(([i,t])=>`<li>${i}${t}</li>`).join('');
+
+const dlg=document.getElementById('pd'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const drawDetail=p=>{const t=types[p.type];
+  dlg.innerHTML=`<button class="x pclose" type="button" data-close aria-label="Close">✕</button><div class="pd"><div class="cov"><span class="life">${inf}Buy once, use forever</span>${cover(p,products.indexOf(p),'0 -40 300 250')}</div><div class="info"><div class="kind" style="color:${t.c}"><span class="dot" style="background:${t.c}"></span>${t.name}</div><h2 id="pdt">${esc(p.title)}</h2><p>${esc(p.long)}</p><h3>What's inside</h3><ul>${p.inside.map((x,i)=>`<li style="--i:${i}">${tick}<span>${esc(x)}</span></li>`).join('')}</ul><dl class="facts"><dt>Format</dt><dd>${esc(p.meta)}</dd><dt>Best for</dt><dd>${esc(p.for)}</dd><dt>Licence</dt><dd>One payment, unlimited use, no subscription</dd><dt>Delivery</dt><dd>Instant download after purchase</dd></dl><div class="buy"><div class="price">${p.old?`<span class="old"><s>${som(p.old)}</s><span class="save">Save ${saving(p)}%</span></span>`:''}${som(p.price)}</div>${btn(p)}</div><ul class="trust">${trust()}</ul></div></div>`;
+  initPolar()};
+const openDetail=(id,from)=>{drawDetail(byId(id));dlg.classList.remove('out');dlg.showModal();dlg.scrollTop=0;
+  const a=from.getBoundingClientRect();dlg.style.transformOrigin=`${a.left+a.width/2-dlg.offsetLeft}px ${a.top+a.height/2-dlg.offsetTop}px`};
+const closeDetail=()=>{if(!dlg.open||dlg.classList.contains('out'))return;dlg.classList.add('out');setTimeout(()=>{dlg.close();dlg.classList.remove('out')},calm.matches?0:190)};
+
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),q=document.getElementById('q');
+const drawTabs=()=>{tabs.innerHTML=[['all','All',null],...Object.entries(types).map(([k,t])=>[k,t.name,t.c])].map(([k,n,c])=>`<button type="button" data-t="${k}" aria-pressed="${k===type}">${c?`<span class="dot" style="background:${c}"></span>`:''}${n} <span class="meta">${k==='all'?products.length:products.filter(p=>p.type===k).length}</span></button>`).join('')};
+const drawGrid=()=>{const list=filter(products,type,q.value);
+  grid.innerHTML=list.length?list.map((p,n)=>`<article class="card" data-id="${p.id}" style="--i:${n}"><span class="life">${inf}Lifetime access</span>${cover(p,products.indexOf(p))}<div class="body"><div class="kind" style="color:${types[p.type].c}"><span class="dot" style="background:${types[p.type].c}"></span>${types[p.type].name}</div><h3><button type="button" class="open">${esc(p.title)}</button></h3><p>${esc(p.desc)}</p><div class="meta">${esc(p.meta)}</div><div class="buy"><div class="price">${p.old?`<span class="old"><s>${som(p.old)}</s></span>`:''}${som(p.price)}</div>${btn(p)}</div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">No products match "${esc(q.value)}".</div>`;
+  initPolar()};
+
+document.getElementById('trust').innerHTML=trust();
+document.getElementById('fsupport').innerHTML=support();
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){type=b.dataset.t;drawTabs();drawGrid()}});
+q.addEventListener('input',drawGrid);
+grid.addEventListener('click',e=>{if(e.target.closest('.buybtn'))return;const c=e.target.closest('.card');if(c)openDetail(c.dataset.id,c)});
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
+// the product window sits in the browser's top layer, so close it at once or Polar's overlay would open behind it
+dlg.addEventListener('click',e=>{if(e.target.closest('a.buybtn'))return dlg.close();if(e.target===dlg||e.target.closest('[data-close]'))closeDetail()});
+// the deferred embed script runs after this inline one, so wire the first render once it has loaded
+window.addEventListener('load',initPolar);
+const todo=products.filter(p=>!linkFor(L,p.id)).map(p=>p.title);
+if(todo.length)console.warn('Polar checkout link not set for: '+todo.join(', ')+'. Edit polar-links.js.');
+if(!mail)console.warn('Support email not set. Edit SUPPORT_EMAIL in polar-links.js.');
+drawTabs();drawGrid();
+}
+</script>
+</body>
+</html>
