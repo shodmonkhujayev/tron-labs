@@ -19,7 +19,7 @@ const { products, types, money, cover } = new Function(
   ';return {products,types,money,cover};')();
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const plain = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const plain = p => p.label || '$' + (Number.isInteger(p.price) ? p.price : p.price.toFixed(2));
 
 const image = (p, i) => `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -35,18 +35,19 @@ body{display:grid;grid-template-columns:560px 1fr;background:#fbfbf2;color:#1324
 h1{margin:0;font-size:58px;line-height:1.04;letter-spacing:-.025em}
 .desc{font-size:24px;line-height:1.35;color:#5a6a72;margin:0}
 .foot{margin-top:auto;display:flex;align-items:center;gap:22px}
-.price{font-weight:800;font-size:64px;line-height:1}
+.price{font-weight:800;font-size:64px;line-height:1;white-space:nowrap}
+.price.lbl{font-size:50px}
 .c{font-size:.6em;position:relative;top:-.55em;margin-left:2px}
-.once{background:#13242e;color:#fbfbf2;border-radius:99px;padding:10px 20px;font-size:22px;font-weight:600}
+.once{white-space:nowrap;background:#13242e;color:#fbfbf2;border-radius:99px;padding:10px 20px;font-size:22px;font-weight:600}
 </style></head><body>
 <div class="pic">${cover(p, i, '30 -50 240 270')}</div>
 <div class="txt"><div class="brand">Tron Labs</div><div class="kind">${esc(types[p.type].name)}</div>
 <h1>${esc(p.title)}</h1><p class="desc">${esc(p.desc)}</p>
-<div class="foot"><div class="price">${money(p.price)}</div><div class="once">Buy once, use forever</div></div></div>
+<div class="foot"><div class="price${p.label ? ' lbl' : ''}">${p.label ? esc(p.label) : money(p.price)}</div><div class="once">Buy once, use forever</div></div></div>
 </body></html>`;
 
 const page = p => {
-  const url = `${SITE}p/${p.id}/`, to = `../../#${p.id}`, t = `${p.title} – ${plain(p.price)}`;
+  const url = `${SITE}p/${p.id}/`, to = `../../#${p.id}`, t = `${p.title} – ${plain(p)}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

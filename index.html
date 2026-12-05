@@ -91,7 +91,7 @@ dialog.out::backdrop{animation:fade .19s ease reverse forwards}
 .card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em}
 .card p{margin:0;color:var(--soft);font-size:15px}
 .meta{font-size:14px;color:var(--soft)}
-.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
 .price{font-weight:800;font-size:20px;white-space:nowrap}
 .c{font-size:.6em;position:relative;top:-.55em;margin-left:1px}
 .old{font-size:14px;color:var(--soft);white-space:nowrap;display:block;font-weight:400}
@@ -187,10 +187,10 @@ const products=[
   {id:'pr-video',type:'prompt',title:'Reels and Shorts script prompts',desc:'150 prompts for hooks, scripts and captions.',meta:'Notion',price:7,
    long:'Prompts for every part of a short video: the first-second hook, the script, on-screen text and captions, tuned for Reels, Shorts and TikTok.',
    inside:['150 prompts in 5 stages','Hook formulas for the first second','Script structures for 15, 30 and 60 seconds','Caption and call-to-action prompts'],for:'Creators and brands posting short videos'},
-  // hidden:true = never listed; open it with /#test to try a real purchase. Delete this entry when done.
-  {id:'test',type:'kit',hidden:true,title:'Test purchase',desc:'Internal product for checking the Polar checkout.',meta:'Test only',price:7000,label:"7 000 so'm",
-   long:'This product is only for the store owner to try a real purchase from start to finish. It is not listed in the store.',
-   inside:['Real Polar checkout','Payment in Uzbek so\'m','Receipt by email','Return to the thank-you page'],for:'Store owner only'}
+  // provisional name and text: replace with the real ones (Polar product "test", 7 000 so'm)
+  {id:'tl-01',type:'kit',title:'Tron Labs digital pack',desc:'A new Tron Labs digital download, priced in Uzbek so\'m.',meta:'Digital download',price:7000,label:"7 000 so'm",
+   long:'A new Tron Labs digital product you can pay for in Uzbek so\'m. The full description is coming soon.',
+   inside:['Instant download after purchase','One payment, no subscription','Price in Uzbek so\'m','Email receipt from Polar'],for:'Buyers who prefer to pay in so\'m'}
 ];
 const types={kit:{name:'Starter kit',c:'#d9481c'},skill:{name:'AI skill',c:'#2a7f9e'},pdf:{name:'PDF guide',c:'#a8551b'},prompt:{name:'Prompt',c:'#d6127e'}};
 const som=n=>'$'+n;

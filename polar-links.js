@@ -5,7 +5,6 @@
 // and the browser console lists it. Prices shown on the site live in index.html (products list);
 // keep them equal to the prices in Polar.
 window.POLAR_LINKS = {
-  'test':      'https://buy.polar.sh/polar_cl_ViaSNwFBkq71fUAEcnrahAx6zBPoCvhlfozl63QWpPC', // hidden test product (7 000 so'm), open /#test
   'yt-kit':    'https://buy.polar.sh/polar_cl_lYIsP05gPhl2BtLYdLwdaUcJkdxGXTj7qyCVY3TmLHc', // Faceless YouTube Shorts kit ($9.99)
   'sk-tg':     'PASTE_POLAR_LINK_HERE', // Telegram bot builder skill ($19)
   'sk-ig':     'PASTE_POLAR_LINK_HERE', // Instagram content planner skill ($15)
@@ -15,7 +14,8 @@ window.POLAR_LINKS = {
   'pdf-biz':   'PASTE_POLAR_LINK_HERE', // Automate your business with AI ($8)
   'pr-mkt':    'PASTE_POLAR_LINK_HERE', // 500+ marketing prompts ($10)
   'pr-img':    'PASTE_POLAR_LINK_HERE', // Image generation prompt pack ($12)
-  'pr-video':  'PASTE_POLAR_LINK_HERE'  // Reels and Shorts script prompts ($7)
+  'pr-video':  'PASTE_POLAR_LINK_HERE', // Reels and Shorts script prompts ($7)
+  'tl-01':     'https://buy.polar.sh/polar_cl_ViaSNwFBkq71fUAEcnrahAx6zBPoCvhlfozl63QWpPC'  // Tron Labs digital pack (7 000 so'm)
 };
 
 // false: Buy opens Polar's checkout page straight away (fast, works now).
