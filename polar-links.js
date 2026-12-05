@@ -17,5 +17,10 @@ window.POLAR_LINKS = {
   'pr-video':  'PASTE_POLAR_LINK_HERE'  // Reels and Shorts script prompts ($7)
 };
 
+// false: Buy opens Polar's checkout page straight away (fast, works now).
+// true: Buy opens the checkout on top of this page. Turn it on ONLY after adding
+// shodmonkhujayev.github.io in Polar → Settings → Embedding, or buyers wait and get redirected.
+window.POLAR_OVERLAY = false;
+
 // Shown in the trust block, footer and thank-you page. Hidden until it is a real address.
 window.SUPPORT_EMAIL = 'PASTE_SUPPORT_EMAIL_HERE';

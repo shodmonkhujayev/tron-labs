@@ -221,11 +221,12 @@ const inf='<svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path pathLen
 const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--sea)"/><path d="M5.8 10.4l2.8 2.8 5.6-5.8" stroke="var(--ink)" stroke-width="2" fill="none"/></svg>';
 const theme=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'};
 const btn=p=>{const u=linkFor(L,p.id);return u?`<a class="buybtn" href="${esc(u)}" data-polar-checkout data-polar-checkout-theme="${theme()}"><span>Buy – ${money(p.price)}</span></a>`:`<span class="buybtn missing" title="Polar checkout link not set yet"><span>Buy – ${money(p.price)}</span><small>Link not set</small></span>`};
-// Open Polar's overlay ourselves (works for buttons rendered later). If it has not loaded in 8 s, e.g. because
-// this domain is missing from Polar → Settings → Embedding, go to the full Polar checkout page instead.
+// With POLAR_OVERLAY off (polar-links.js) the link simply opens Polar's checkout page, which is instant.
+// With it on, open Polar's overlay ourselves (works for buttons rendered later); if it has not loaded in 4 s,
+// e.g. because this domain is missing from Polar → Settings → Embedding, go to the checkout page instead.
 // shortcut: a buyer who closes the overlay while it is still loading is sent to the checkout page; fine for now.
-const buy=(a,e)=>{const E=window.Polar?.EmbedCheckout;if(!E)return;e.preventDefault();const url=a.href;
-  const t=setTimeout(()=>{location.href=url},8000);
+const buy=(a,e)=>{const E=window.Polar?.EmbedCheckout;if(!E||window.POLAR_OVERLAY!==true)return;e.preventDefault();const url=a.href;
+  const t=setTimeout(()=>{location.href=url},4000);
   E.create(url,{theme:a.dataset.polarCheckoutTheme||'light'}).then(()=>clearTimeout(t),()=>{clearTimeout(t);location.href=url})};
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const support=()=>mail?`Support: <a href="mailto:${esc(mail)}">${esc(mail)}</a>`:'';
