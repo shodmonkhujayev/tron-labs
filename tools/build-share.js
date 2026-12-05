@@ -77,6 +77,7 @@ if (!fs.existsSync(CHROME)) { console.error('Chrome not found at ' + CHROME + '.
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tron-og-'));
 try {
   products.forEach((p, i) => {
+    if (p.hidden) return;
     const dir = path.join(root, 'p', p.id);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page(p));
